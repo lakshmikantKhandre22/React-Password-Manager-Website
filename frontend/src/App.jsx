@@ -126,8 +126,11 @@ function App() {
     setIsEditing(true);
     setEditingId(item.id);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    const websiteInput = document.getElementsByName('website')[0];
+    if (websiteInput) {
+      setTimeout(() => websiteInput.focus(), 300);
+    }
   };
-
   const handleCancelEdit = () => {
     setFormData({ website: '', username: '', password: '' });
     setIsEditing(false);
@@ -249,90 +252,26 @@ function App() {
 
         <main className="max-w-6xl mx-auto px-6 py-8">
           {/* Hero */}
-          <div className="text-center mb-10 max-w-4xl mx-auto">
+          <div className="text-center mb-8 max-w-4xl mx-auto">
             <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-none mb-3">
               Your Local{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-indigo-400">
                 Security Vault
               </span>
             </h1>
-            <p className="text-slate-400 text-sm md:text-base">
+            <p className="text-slate-400 text-sm md:text-base mb-6">
               Welcome back, <span className="text-emerald-400 font-semibold">{user.username}</span>. Your credentials are encrypted locally with AES-256 and fully secure.
             </p>
 
-            {/* Vault Watchtower Dashboard Grid */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8 max-w-4xl mx-auto text-left">
-              {/* Total Logins Card */}
-              <div className="glass-card p-5 rounded-2xl border border-slate-800/80 flex items-center gap-4">
-                <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
-                  <Key className="w-6 h-6" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-2xl font-bold font-mono text-white tracking-tight">
-                    {passwords.length}
-                  </span>
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">
-                    Saved Logins
-                  </span>
-                </div>
-              </div>
-
-              {/* Security Health Score Card */}
-              <div className="glass-card p-5 rounded-2xl border border-slate-800/80 flex items-center gap-4">
-                <div className={`p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 ${healthIndex >= 80 ? 'text-emerald-400' : healthIndex >= 50 ? 'text-amber-400' : 'text-red-400'}`}>
-                  <Activity className="w-6 h-6" />
-                </div>
-                <div className="flex flex-col">
-                  <span className={`text-2xl font-bold font-mono tracking-tight ${healthIndex >= 80 ? 'text-emerald-400' : healthIndex >= 50 ? 'text-amber-400' : 'text-red-400'}`}>
-                    {healthIndex}%
-                  </span>
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">
-                    Vault Health
-                  </span>
-                </div>
-              </div>
-
-              {/* Strong Passwords Card */}
-              <div className="glass-card p-5 rounded-2xl border border-slate-800/80 flex items-center gap-4">
-                <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-                  <ShieldCheck className="w-6 h-6" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-2xl font-bold font-mono text-emerald-400 tracking-tight">
-                    {strongCount}
-                  </span>
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">
-                    Highly Secure
-                  </span>
-                </div>
-              </div>
-
-              {/* Weak Passwords Warning Card */}
-              <div className={`glass-card p-5 rounded-2xl border flex items-center gap-4 transition-all duration-300 ${weakCount > 0 ? 'bg-red-500/5 border-red-500/20 shadow-[0_0_15px_-5px_rgba(239,68,68,0.15)] animate-[pulse_3s_infinite]' : 'border-slate-800/80'}`}>
-                <div className={`p-3 rounded-xl ${weakCount > 0 ? 'bg-red-500/10 border border-red-500/30 text-red-400' : 'bg-slate-900/60 border border-slate-800 text-slate-500'}`}>
-                  {weakCount > 0 ? <AlertTriangle className="w-6 h-6 text-red-400" /> : <ShieldAlert className="w-6 h-6" />}
-                </div>
-                <div className="flex flex-col">
-                  <span className={`text-2xl font-bold font-mono tracking-tight ${weakCount > 0 ? 'text-red-400 animate-pulse' : 'text-slate-300'}`}>
-                    {weakCount}
-                  </span>
-                  <span className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">
-                    Weak Logins
-                  </span>
-                </div>
-              </div>
-            </div>
+            <PasswordForm
+              formData={formData}
+              onChange={handleInputChange}
+              onSubmit={handleFormSubmit}
+              onGenerateClick={() => setShowGenerator(true)}
+              isEditing={isEditing}
+              onClose={handleCancelEdit}
+            />
           </div>
-
-          {/* Form */}
-          <PasswordForm
-            formData={formData}
-            onChange={handleInputChange}
-            onSubmit={handleFormSubmit}
-            onGenerateClick={() => setShowGenerator(true)}
-            isEditing={isEditing}
-            onCancelEdit={handleCancelEdit}
-          />
 
           {/* Passwords Table */}
           {loading ? (
@@ -348,6 +287,13 @@ function App() {
               onShowToast={showToastMessage}
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}
+              onAddClick={() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                const websiteInput = document.getElementsByName('website')[0];
+                if (websiteInput) {
+                  setTimeout(() => websiteInput.focus(), 300);
+                }
+              }}
             />
           )}
         </main>
